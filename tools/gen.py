@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Profile asset generator: keycap legends, light-mode card variants, text->outline.
+"""Profile SVG generator for the language keyboard and outlined text.
 
 Run from anywhere: python3 -I gen.py <assets_dir> <step>
 steps: keys | outline
@@ -9,6 +9,7 @@ import re
 import sys
 from functools import cache
 from pathlib import Path
+from string import Template
 import xml.etree.ElementTree as ET
 from fontTools.ttLib import TTCollection, TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -151,37 +152,33 @@ def outline_file(path):
     return n
 
 
-# ---- keycaps
-KEYS = {  # file: (ext legend, main legend)
-    "c": (".c", "C"), "java": (".java", "Java"), "php": (".php", "PHP"), "shell": (".sh", "Shell"),
-    "python": (".py", "Python"), "html": (".html", "HTML"), "css": (".css", "CSS"),
-    "javascript": (".js", "JavaScript"), "typescript": (".ts", "TypeScript"),
-}
-MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif"
-
-
-def rewrite_keys(d):
-    for name, (ext, main) in KEYS.items():
-        p = f"{d}/keycaps/{name}.svg"
-        s = Path(p).read_text(encoding="utf-8")
-        size = 13.5
-        w = measure(font_for("sans", True), main, size)
-        if w > 62:
-            size = round(13.5 * 62 / w, 2)
-        new = (
-            f'<text x="8" y="16" font-family="{MONO}" font-size="9" fill="#7a5f70">{ext}</text>\n'
-            f'      <text x="37.5" y="39" text-anchor="middle" font-family="{SANS}" font-size="{size}" font-weight="bold">{main}</text>'
+def keycaps():
+    template = Template((Path(__file__).parent / "src/keycap.svg.in").read_text(encoding="utf-8"))
+    palettes = [
+        ("#ffd1d2", "#f6a1b3", "#ae5d78"),
+        ("#fff1dc", "#f4d7be", "#b88277"),
+        ("#d4f5dc", "#99dabd", "#548b7a"),
+    ]
+    # Key order sets the color. Offsets make one key press at a time.
+    keys = ["C", "Java", "Python", "Shell", "PHP", "TypeScript", "HTML", "CSS", "JavaScript"]
+    sequence = [0, 5, 3, 7, 1, 6, 4, 8, 2]
+    for i, name in enumerate(keys):
+        light, base, edge = palettes[i // 3]
+        legend = {"JavaScript": "JS", "TypeScript": "TS"}.get(name, name)
+        size = min(19, 64 / measure(font_for("sans", True), legend, 1))
+        yield Path("keycaps") / (name.lower() + ".svg"), template.substitute(
+            name=name, legend=legend, size=round(size, 2), light=light, base=base, edge=edge,
+            delay=-1.5 * sequence[i],
         )
-        s2 = re.sub(r'<text x="8" y="23".*?</text>\s*<text x="8" y="44".*?</text>', new, s, flags=re.S)
-        assert s2 != s, name
-        Path(p).write_text(s2, encoding="utf-8")
 
 
 if __name__ == "__main__":
     d, step = sys.argv[1], sys.argv[2]
     if step == "keys":
-        rewrite_keys(d)
+        for relative, data in keycaps():
+            path = Path(d) / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(data, encoding="utf-8")
     elif step == "outline":
         files = sys.argv[3:]
         for f in files:

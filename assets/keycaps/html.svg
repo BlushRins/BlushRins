@@ -1,22 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" width="80" height="70" viewBox="0 0 80 70">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 68" width="88" height="68" role="img">
   <title>HTML</title>
-  <style>
-    .cap { animation: press 10.4s ease-in-out 4.9s infinite; }
-    .bevel { animation: bevel 10.4s ease-in-out 4.9s infinite; }
-    .glow { animation: glow 10.4s ease-in-out 4.9s infinite; }
-    @keyframes press { 0%,84%,97%,100% { transform:translateY(0) } 89%,93% { transform:translateY(2.2px) } }
-    @keyframes bevel { 0%,84%,97%,100% { fill:#846575 } 89%,93% { fill:#684e5d } }
-    @keyframes glow { 0%,83%,98%,100% { opacity:0 } 89%,93% { opacity:.62 } }
-    @media (prefers-reduced-motion:reduce) { * { animation:none!important } }
-  </style>
-  <g transform="translate(1 2)" fill="#352733">
-    <rect class="glow" x="-1" y="-1" width="78" height="62" rx="9" fill="none" stroke="#df8fa8" stroke-width="2.5" opacity="0" />
-    <rect class="bevel" x="1" y="4" width="76" height="58" rx="8" fill="#846575" stroke="#382c39" stroke-width="2" />
-    <g class="cap">
-      <rect width="75" height="55" rx="7" fill="#f2c5af" stroke="#382c39" stroke-width="2" />
-      <path d="M9 3.5h57" fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.5" stroke-linecap="round" />
-      <path d="M10.7 16.1Q10.5 16.1 10.3 15.9Q10.1 15.8 10.1 15.5Q10.1 15.1 10.3 15Q10.5 14.9 10.7 14.9Q10.9 14.9 11.1 15Q11.3 15.1 11.3 15.5Q11.3 15.8 11.1 15.9Q10.9 16.1 10.7 16.1ZM14.1 16V9.2H14.9V11.1Q14.9 11.3 14.9 11.5Q14.9 11.8 14.9 11.9H14.9Q15.2 11.5 15.6 11.3Q16 11.1 16.5 11.1Q17.2 11.1 17.7 11.5Q18.1 11.9 18.1 12.8V16H17.3V13Q17.3 12.4 17 12Q16.8 11.7 16.2 11.7Q15.6 11.7 15.3 12.2Q14.9 12.7 14.9 13.5V16ZM22.4 16.1Q21.9 16.1 21.5 16Q21.1 15.8 20.9 15.5Q20.6 15.1 20.6 14.5V11.9H19.3V11.3L20.6 11.1L20.8 9.9H21.4V11.2H23.3V11.9H21.4V14.4Q21.4 14.9 21.7 15.2Q21.9 15.4 22.5 15.4Q22.7 15.4 23 15.4Q23.2 15.3 23.4 15.3V15.9Q23.2 16 23 16Q22.7 16.1 22.4 16.1ZM24.6 16V11.2H25.2L25.3 11.7H25.4Q25.5 11.3 25.8 11.2Q26 11.1 26.3 11.1Q26.6 11.1 26.8 11.3Q27 11.4 27.1 11.8H27.2Q27.3 11.4 27.6 11.3Q27.8 11.1 28.2 11.1Q28.7 11.1 28.9 11.5Q29.2 11.9 29.2 12.8V16H28.4V13Q28.4 12.4 28.4 12.1Q28.3 11.8 28 11.8Q27.3 11.8 27.3 13.6V16H26.5V13Q26.5 12.4 26.4 12.1Q26.3 11.8 26 11.8Q25.6 11.8 25.5 12.3Q25.4 12.8 25.4 13.6V16ZM30.3 16V15.5L32.1 15.3V9.8L30.4 9.7V9.2H32.9V15.3L34.5 15.5V16Z" fill="#7a5f70" />
-      <path d="M18.7 39V29.2H20.7V33.1H25V29.2H27V39H25V34.8H20.7V39ZM28.4 30.8V29.2H36.4V30.8H33.4V39H31.4V30.8ZM37.8 39V29.2H40.9L42.5 33.7Q42.6 34 42.7 34.5Q42.9 35 43 35.6Q43.1 36.2 43.2 36.7Q43.4 36.2 43.5 35.6Q43.6 35 43.7 34.5Q43.9 34 44 33.7L45.5 29.2H48.6V39H46.6V34.4Q46.6 34 46.6 33.4Q46.6 32.8 46.7 32.2Q46.7 31.5 46.7 30.9Q46.5 31.6 46.3 32.2Q46.2 32.9 46 33.5Q45.8 34 45.7 34.4L44.1 39H42.4L40.7 34.4Q40.6 34 40.5 33.5Q40.3 32.9 40.1 32.3Q39.9 31.7 39.8 31Q39.8 31.6 39.8 32.2Q39.8 32.9 39.8 33.4Q39.8 34 39.8 34.4V39ZM50.4 39V29.2H52.4V37.3H56.7V39Z" />
-    </g>
+  <defs>
+    <linearGradient id="shell" x2="0.15" y2="1">
+      <stop stop-color="#d4f5dc" />
+      <stop offset=".58" stop-color="#99dabd" />
+      <stop offset=".93" stop-color="#548b7a" />
+      <stop offset="1" stop-color="#99dabd" />
+    </linearGradient>
+    <linearGradient id="bowl" x2=".3" y2="1">
+      <stop stop-color="#99dabd" />
+      <stop offset="1" stop-color="#d4f5dc" />
+    </linearGradient>
+    <style>
+      .key { animation: type 13.5s ease-in-out -6.0s infinite }
+      @keyframes type {
+        0%, 2%, 6%, 100% { transform: translateY(0) }
+        3.3%, 4.3% { transform: translateY(2.8px) }
+      }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    </style>
+  </defs>
+  <rect x="2" y="8" width="84" height="58" rx="12" fill="#548b7a" />
+  <g class="key">
+    <rect x="2" y="2" width="84" height="61" rx="12" fill="url(#shell)" stroke="#548b7a" stroke-width=".8" />
+    <rect x="6" y="3.8" width="76" height="50" rx="10" fill="url(#bowl)" stroke="#d4f5dc" stroke-width="1.4" />
+    <path d="M16 4h54" stroke="#fff" stroke-width="1.6" stroke-opacity=".62" stroke-linecap="round" />
+    <path d="M17.6 35V21.2H20.4V26.8H26.4V21.2H29.3V35H26.4V29.1H20.4V35ZM31.2 23.5V21.2H42.5V23.5H38.3V35H35.5V23.5ZM44.5 35V21.2H48.8L51.1 27.5Q51.2 28 51.4 28.7Q51.5 29.4 51.7 30.2Q51.9 31 52.1 31.7Q52.2 31 52.4 30.2Q52.6 29.4 52.8 28.7Q53 28 53.1 27.5L55.3 21.2H59.7V35H56.8V28.5Q56.8 28 56.8 27.2Q56.9 26.3 56.9 25.4Q56.9 24.5 56.9 23.6Q56.7 24.5 56.4 25.5Q56.2 26.4 56 27.2Q55.7 28 55.6 28.5L53.3 35H50.9L48.6 28.5Q48.4 28 48.2 27.2Q47.9 26.5 47.7 25.6Q47.4 24.7 47.2 23.7Q47.2 24.6 47.2 25.5Q47.2 26.4 47.3 27.2Q47.3 28 47.3 28.5V35ZM62.2 35V21.2H65V32.7H71V35Z" fill="#392e3b" />
   </g>
 </svg>

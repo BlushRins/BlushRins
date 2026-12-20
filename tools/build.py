@@ -2,7 +2,6 @@
 """Build or verify outlined profile SVGs from tools/src/."""
 import argparse
 import re
-import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -19,13 +18,16 @@ def main() -> int:
     args = parser.parse_args()
     repo = args.repo_root.resolve()
     source = HERE / "src"
-    templates = sorted(p.relative_to(source) for p in source.rglob("*.svg")
-                       if p.relative_to(source).parts[0] != "animations")
     gen.MISSING.clear()
+    templates = {p.relative_to(source): p.read_text(encoding="utf-8")
+                 for p in sorted(source.rglob("*.svg"))}
+    templates.update(gen.keycaps())
     if args.check:
         readme = (repo / "README.md").read_text(encoding="utf-8")
+        readme = readme.replace("https://raw.githubusercontent.com/BlushRins/BlushRins/main/assets/",
+                                "./assets/")
         missing = [link for link in re.findall(r'(?:src|href|srcset)="(\./assets/[^"]+)"', readme)
-                   if not (repo / link).is_file()]
+                   if not (repo / link).is_file() or not (repo / link).stat().st_size]
         for link in missing:
             print(f"Missing README asset: {link}", file=sys.stderr)
         if missing:
@@ -35,10 +37,10 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(dir=repo) as directory:
         staging = Path(directory)
-        for relative in templates:
+        for relative, template in templates.items():
             dest = staging / relative
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source / relative, dest)
+            dest.write_text(template, encoding="utf-8")
             gen.outline_file(dest)
         if gen.MISSING:
             print(f"Missing glyphs: {sorted(gen.MISSING)}", file=sys.stderr)

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 68" width="88" height="68" role="img">
+  <title>$name</title>
+  <defs>
+    <linearGradient id="shell" x2="0.15" y2="1">
+      <stop stop-color="$light"/>
+      <stop offset=".58" stop-color="$base"/>
+      <stop offset=".93" stop-color="$edge"/>
+      <stop offset="1" stop-color="$base"/>
+    </linearGradient>
+    <linearGradient id="bowl" x2=".3" y2="1">
+      <stop stop-color="$base"/>
+      <stop offset="1" stop-color="$light"/>
+    </linearGradient>
+    <style>
+      .key { animation: type 13.5s ease-in-out ${delay}s infinite }
+      @keyframes type {
+        0%, 2%, 6%, 100% { transform: translateY(0) }
+        3.3%, 4.3% { transform: translateY(2.8px) }
+      }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    </style>
+  </defs>
+  <rect x="2" y="8" width="84" height="58" rx="12" fill="$edge"/>
+  <g class="key">
+    <rect x="2" y="2" width="84" height="61" rx="12" fill="url(#shell)" stroke="$edge" stroke-width=".8"/>
+    <rect x="6" y="3.8" width="76" height="50" rx="10" fill="url(#bowl)" stroke="$light" stroke-width="1.4"/>
+    <path d="M16 4h54" stroke="#fff" stroke-width="1.6" stroke-opacity=".62" stroke-linecap="round"/>
+    <text x="44" y="35" text-anchor="middle" font-size="$size" font-family="sans-serif" font-weight="bold" fill="#392e3b">$legend</text>
+  </g>
+</svg>
